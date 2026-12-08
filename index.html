@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boostnix AI Reply · Messenger &amp; WhatsApp AI sales assistant</title>
+<meta name="description" content="Live demo: an AI that answers Facebook Messenger and WhatsApp customers like a real salesperson, in Bangla and English, and puts confirmed orders straight into the shop's admin panel.">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/font.css">
+<style>
+:root{--bg:#0b0d14;--card:#141826;--line:#232a3d;--txt:#e9ecf5;--mu:#98a1b8;--me:#7b3ff2;--ai:#262b3a;--acc:#ff7a1a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1200px 600px at 20% -10%,#2a1650 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#3a1d08 0,transparent 55%),var(--bg);color:var(--txt);min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 22px 28px;display:grid;grid-template-columns:1fr 380px;gap:48px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:#ffd2b0;background:#2a1a0d;border:1px solid #4a2a10;padding:5px 12px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ee07a;box-shadow:0 0 0 4px #2ee07a22}
+h1{font-size:44px;line-height:1.1;margin:16px 0 12px;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,#ff9a3c,#ff5f8a,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mu);font-size:17px;line-height:1.6;max-width:560px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0}
+.f{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+.f b{display:block;font-size:15px;margin-bottom:2px}
+.f small{color:var(--mu)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.steps i{font-style:normal;font-size:12.5px;padding:4px 10px;border-radius:99px;background:#1b2031;border:1px solid var(--line);color:#c9cfdf;transition:.3s}
+.steps i.on{background:linear-gradient(90deg,#ff7a1a,#ff4f7b);border-color:transparent;color:#fff}
+/* phone */
+.phone{width:380px;height:760px;border-radius:46px;background:#05060a;padding:12px;box-shadow:0 30px 80px #000a,0 0 0 2px #2a2f40 inset;position:relative}
+.scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#0f1117;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#05060a;border-radius:20px;z-index:3}
+.bar{padding:46px 14px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #1d2130;background:#12151e}
+.bar img{width:36px;height:36px;border-radius:50%;background:#fff}
+.bar b{font-size:15px;display:block}
+.bar small{font-size:11.5px;color:#2ee07a}
+.chat{flex:1;min-height:0;overflow:hidden;padding:12px 10px 8px;display:flex;flex-direction:column;gap:6px;position:relative}
+.in{position:relative;display:flex;flex-direction:column;gap:6px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.m{max-width:80%;padding:8px 12px;border-radius:18px;font-size:14.5px;line-height:1.42;white-space:pre-line;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+.c{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:6px}
+.a{align-self:flex-start;background:var(--ai);border-bottom-left-radius:6px}
+.a.ord{background:linear-gradient(135deg,#1f3a2b,#1a2a3f);border:1px solid #2e6b4c}
+.shot{align-self:flex-end;max-width:70%;padding:0;background:none;border-radius:14px;overflow:hidden;border:1px solid #333a50}
+.shot img{display:block;width:100%}
+.card{align-self:flex-start;width:230px;background:#1c2030;border:1px solid #2b3247;border-radius:16px;overflow:hidden;animation:pop .35s}
+.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.card .t{padding:8px 10px 4px;font-size:14px;font-weight:600}
+.card .s{padding:0 10px 8px;font-size:12px;color:var(--mu)}
+.card .b{border-top:1px solid #2b3247;padding:8px;text-align:center;font-size:13px;color:#7fb3ff}
+.qr{align-self:flex-end;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;animation:pop .35s}
+.qr span{border:1px solid #7b3ff2;color:#c7b2ff;border-radius:99px;padding:5px 12px;font-size:13px}
+.typing{align-self:flex-start;background:var(--ai);border-radius:18px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa3ba;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.lnk{color:#7fb3ff}
+.foot{display:flex;gap:8px;align-items:center;padding:10px 12px 18px;border-top:1px solid #1d2130}
+.foot div{flex:1;background:#1b1f2b;border-radius:20px;padding:9px 14px;font-size:13px;color:#6c7488}
+/* admin toast */
+.toast{position:absolute;right:-30px;top:118px;width:270px;background:#fff;color:#111;border-radius:14px;padding:12px 14px;box-shadow:0 20px 50px #0008;font-size:13px;opacity:0;transform:translateY(20px) scale(.96);transition:.5s;z-index:5}
+.toast.on{opacity:1;transform:none}
+.toast b{display:block;font-size:14px}
+.toast .r{display:flex;justify-content:space-between;margin-top:6px;color:#555}
+.toast .g{display:inline-block;margin-top:8px;font-size:12px;background:#fdecea;color:#c5221f;border-radius:6px;padding:2px 8px}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bl{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+footer{text-align:center;color:#6c7488;font-size:13px;padding:10px 0 30px;line-height:1.7}
+footer a{color:#c9cfdf;text-decoration:none}
+body.rec .side,body.rec footer{display:none}
+body.rec .wrap{grid-template-columns:380px;padding:20px;width:max-content}
+body.rec .toast{right:-10px}
+body.rec *{animation:none!important;transition:none!important}
+body.rec .typing i:nth-child(1){transform:translateY(-3px);opacity:1}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;justify-items:center}.side{text-align:left}h1{font-size:34px}.feat{grid-template-columns:1fr}.phone{transform:scale(.92);transform-origin:top center}.toast{right:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+    <span class="pill"><span class="dot"></span> Live on Boostnix Media's Facebook page</span>
+    <h1>An AI that sells in your inbox, <span>like your best salesperson.</span></h1>
+    <p class="lead">Boostnix AI Reply answers Facebook Messenger and WhatsApp customers in natural Bangla or English, understands screenshots, sends photos and links, takes the order and drops it into the shop's admin panel and Gmail. One panel runs many business pages.</p>
+    <div class="feat">
+      <div class="f"><b>👋 Human-like</b><small>Welcomes first, short replies, one question at a time. Never pushy.</small></div>
+      <div class="f"><b>🖼️ Reads screenshots</b><small>Customer sends a photo, it finds the product or service, then gives the price and link.</small></div>
+      <div class="f"><b>🧾 Takes orders</b><small>Option → order form → confirmed with an order number in the admin + Gmail.</small></div>
+      <div class="f"><b>🙋 Knows when to stop</b><small>The page owner replies and the AI steps back. If nobody answers in 5 minutes, it takes over again.</small></div>
+      <div class="f"><b>⚡ Fast</b><small>Most replies in a few seconds, day and night.</small></div>
+      <div class="f"><b>🏢 Multi-business</b><small>About 20 client pages from one panel, each with its own products, chats and orders.</small></div>
+    </div>
+    <div class="steps" id="steps"><i>Welcome</i><i>Screenshot</i><i>Link</i><i>Option</i><i>Form</i><i>Order no.</i></div>
+  </div>
+  <div style="position:relative">
+    <div class="phone"><div class="scr"><div class="notch"></div>
+      <div class="bar"><img src="assets/logo.png" alt=""><div><b>Boostnix Media</b><small>● Active now</small></div></div>
+      <div class="chat"><div class="in" id="in"></div></div>
+      <div class="foot"><div>Aa</div></div>
+    </div></div>
+    <div class="toast" id="toast"><b>🛒 New order · BX-1042</b><div class="r"><span>Growth Plan</span><span>🤖 AI Messenger</span></div><div class="r"><span>Karim · 01812-345678</span><span>Admin ✓</span></div><span class="g">✉ Gmail alert sent</span></div>
+  </div>
+</div>
+<footer>Demo animation only. The real system runs privately on Boostnix Media's server.<br>Designed &amp; developed by <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5">Abid Islam</a> · <a href="https://boostnixmedia.com">Boostnix Media</a></footer>
+<script>
+// [time ms, who, content, step]
+const S=[
+ [600,'c','hello'],
+ [1500,'c','reply koro ?'],
+ [3600,'a','আসসালামু আলাইকুম! Boostnix Media-এ আপনাকে স্বাগতম 😊\nস্যার/ম্যাম, আপনাকে কীভাবে সহযোগিতা করতে পারি?',0],
+ [6200,'shot','assets/customer-screenshot.png',1],
+ [9000,'a','এটি আমাদের Facebook & Meta Ads সার্ভিস। আপনার পেজের বিজ্ঞাপন আমরা ঠিক সেই মানুষদের কাছে পৌঁছে দিই, যারা কিনতে পারে।\n<span class="lnk">🔗 boostnixmedia.com/#services</span>',2],
+ [9900,'card',['assets/meta-ads.jpg','Facebook & Meta Ads','Targeted ads · Leads · Sales']],
+ [11000,'a','আপনার ব্যবসাটা কী নিয়ে, একটু বলবেন?'],
+ [13600,'c','amar kapor er business'],
+ [16000,'a','দারুণ! কাপড়ের ব্যবসায় Facebook ads খুব ভালো কাজ করে।\nকোন প্যাকেজটা দেখতে চান?',3],
+ [16600,'qr',['Starter','Growth','Premium']],
+ [18600,'c','Growth'],
+ [21000,'a','অর্ডার করতে নিচের তথ্যগুলো দিন 👇\nনাম:\nমোবাইল নম্বর:\nব্যবসার নাম/পেজ লিংক:',4],
+ [24200,'c','Karim\n01812-345678\nfb.com/karimfashion'],
+ [26800,'ord','বুকিং কনফার্ম হয়েছে ✅\nGrowth Plan · টিম আজই আপনাকে কল করবে।\n\n🧾 এটা আপনার অর্ডার নম্বর: BX-1042',5],
+];
+const TOTAL=33000, TYPE=1600;
+const box=document.getElementById('in'), steps=[...document.querySelectorAll('#steps i')], toast=document.getElementById('toast');
+let shown=-1, typingOn=false;
+function el(s){const[,w,v]=s;let d=document.createElement('div');
+ if(w==='c'){d.className='m c';d.textContent=v}
+ else if(w==='a'||w==='ord'){d.className='m a'+(w==='ord'?' ord':'');d.innerHTML=v}
+ else if(w==='shot'){d.className='m shot';d.innerHTML='<img src="'+v+'" alt="customer screenshot">'}
+ else if(w==='card'){d.className='card';d.innerHTML='<img src="'+v[0]+'" alt=""><div class="t">'+v[1]+'</div><div class="s">'+v[2]+'</div><div class="b">বিস্তারিত দেখুন</div><div class="b">এটা নিতে চাই</div>'}
+ else if(w==='qr'){d.className='qr';d.innerHTML=v.map(x=>'<span>'+x+'</span>').join('')}
+ return d}
+function render(t){
+ let n=-1;S.forEach((s,i)=>{if(s[0]<=t)n=i});
+ if(n<shown){box.innerHTML='';shown=-1;typingOn=false}
+ const ty=box.querySelector('.typing');if(ty)ty.remove();
+ for(let i=shown+1;i<=n;i++)box.appendChild(el(S[i]));shown=n;
+ const nx=S[n+1];
+ if(nx&&['a','ord','card'].includes(nx[1])&&nx[1]!=='card'&&nx[0]-t<TYPE){const d=document.createElement('div');d.className='typing';d.innerHTML='<i></i><i></i><i></i>';box.appendChild(d)}
+ let st=-1;S.forEach(s=>{if(s[0]<=t&&s[3]!==undefined)st=s[3]});steps.forEach((x,i)=>x.classList.toggle('on',i<=st));
+ toast.classList.toggle('on',t>28200);
+ const ch=box.parentElement.clientHeight-20, l=box.lastElementChild, h=l?l.offsetTop+l.offsetHeight:0;box.style.transform='translateY('+Math.min(0,ch-h)+'px)';
+}
+window.render=render;
+if(!location.search.includes('rec')){const t0=performance.now();(function loop(){render((performance.now()-t0)%TOTAL);requestAnimationFrame(loop)})()}
+else document.body.classList.add('rec');
+</script>
+</body>
+</html>
