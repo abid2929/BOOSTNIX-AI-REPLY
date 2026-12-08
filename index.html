@@ -6,7 +6,7 @@
 <title>Boostnix AI Reply · Messenger &amp; WhatsApp AI sales assistant</title>
 <meta name="description" content="Live demo: an AI that answers Facebook Messenger and WhatsApp customers like a real salesperson, in Bangla and English, and puts confirmed orders straight into the shop's admin panel.">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="assets/font.css">
+<link rel="stylesheet" href="assets/font.css?v=2">
 <style>
 :root{--bg:#0b0d14;--card:#141826;--line:#232a3d;--txt:#e9ecf5;--mu:#98a1b8;--me:#7b3ff2;--ai:#262b3a;--acc:#ff7a1a}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -68,7 +68,24 @@ body.rec .wrap{grid-template-columns:380px;padding:20px;width:max-content}
 body.rec .toast{right:-10px}
 body.rec *{animation:none!important;transition:none!important}
 body.rec .typing i:nth-child(1){transform:translateY(-3px);opacity:1}
-@media(max-width:900px){.wrap{grid-template-columns:1fr;justify-items:center}.side{text-align:left}h1{font-size:34px}.feat{grid-template-columns:1fr}.phone{transform:scale(.92);transform-origin:top center}.toast{right:0}}
+html,body{overflow-x:hidden}
+@media(max-width:900px){
+ .wrap{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 16px 18px;justify-items:stretch}
+ .side{display:contents}
+ .pill{order:1;justify-self:start;font-size:12px}
+ h1{order:2;font-size:clamp(26px,7.6vw,34px);margin:4px 0 2px}
+ .demo{order:3;justify-self:center;width:100%;max-width:370px;margin:6px 0 4px}
+ .steps{order:4;justify-content:center}
+ .lead{order:5;font-size:15.5px;max-width:none}
+ .feat{order:6;grid-template-columns:minmax(0,1fr);margin:4px 0 0}
+ .f{font-size:14px}
+ .phone{width:100%;height:min(680px,calc(100vw * 1.75));border-radius:40px;padding:10px}
+ .scr{border-radius:31px}
+ .m{font-size:14px}
+ .card{width:min(230px,72%)}
+ .toast{right:12px;left:12px;width:auto;top:96px}
+}
+@media(max-width:360px){.m{font-size:13.2px}.bar{padding-top:42px}}
 </style>
 </head>
 <body>
@@ -87,16 +104,16 @@ body.rec .typing i:nth-child(1){transform:translateY(-3px);opacity:1}
     </div>
     <div class="steps" id="steps"><i>Welcome</i><i>Screenshot</i><i>Link</i><i>Option</i><i>Form</i><i>Order no.</i></div>
   </div>
-  <div style="position:relative">
+  <div class="demo" style="position:relative">
     <div class="phone"><div class="scr"><div class="notch"></div>
-      <div class="bar"><img src="assets/logo.png" alt=""><div><b>Boostnix Media</b><small>● Active now</small></div></div>
+      <div class="bar"><img src="assets/logo.png?v=2" alt=""><div><b>Boostnix Media</b><small>● Active now</small></div></div>
       <div class="chat"><div class="in" id="in"></div></div>
       <div class="foot"><div>Aa</div></div>
     </div></div>
     <div class="toast" id="toast"><b>🛒 New order · BX-1042</b><div class="r"><span>Growth Plan</span><span>🤖 AI Messenger</span></div><div class="r"><span>Karim · 01812-345678</span><span>Admin ✓</span></div><span class="g">✉ Gmail alert sent</span></div>
   </div>
 </div>
-<footer>Demo animation only. The real system runs privately on Boostnix Media's server.<br>Designed &amp; developed by <a href="https://www.linkedin.com/in/abid-islam-a926ab2b5">Abid Islam</a> · <a href="https://boostnixmedia.com">Boostnix Media</a></footer>
+<footer>Demo animation only. The real system runs privately on Boostnix Media's server.<br><br>Designed &amp; developed by<br><a href="https://www.linkedin.com/in/abid-islam-a926ab2b5">Abid Islam</a> · <a href="https://boostnixmedia.com">Boostnix Media</a></footer>
 <script>
 // [time ms, who, content, step]
 const S=[
