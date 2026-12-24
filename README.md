@@ -30,6 +30,17 @@
   <img src="media/order.png" width="300" alt="Order confirmed with order number BX-1042 and the admin + Gmail alert">
 </p>
 
+## New: AI Reply as a subscription (v2.4)
+
+Any shop can now sign up on its own at **ai.boostnixmedia.com**: register with an email code, connect its Facebook page, and buy a token package (1 AI reply = 1 token). Payment is automatic by card, bKash or Nagad, with Send Money as a backup. The AI also remembers returning customers (name, size, address, past orders) so it talks to them like a known face.
+
+<p align="center">
+  <img src="media/saas-home.jpg" width="640" alt="Subscription site home page on a laptop">
+</p>
+<p align="center">
+  <img src="media/saas-phone-login.jpg" width="640" alt="Log in and register screens on phone">
+</p>
+
 ## Built for
 
 Shops and service businesses in Bangladesh that sell through Facebook pages and WhatsApp: clothing, shoes, food, digital products and agencies.
